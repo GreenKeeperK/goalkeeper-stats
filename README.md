@@ -17,7 +17,7 @@ If the goalkeeper faced zero shots on target, the program displays `N/A`.
 With Python 3 installed, open a terminal in the project folder and run:
 
 ```bash
-python3 gk_stat_tracker.py
+python3 save_percentage.py
 ```
 
 ## Example

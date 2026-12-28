@@ -23,7 +23,39 @@ def get_nonnegative_float(prompt):
                 return number
         except ValueError:
             print("Please enter a valid whole number.")
+            
+def calculate_distance(kick_type):
+    kicks_taken = get_nonnegative_int(f"How many {kick_type}s did {keeper_name} take?\n")
+    total_distance = 0
+    kick_distances = []
 
+    
+    for kick_number in range(1, kicks_taken + 1):
+        distance = get_nonnegative_float(f"How far did {kick_type} # {kick_number} go in yards?\n")
+        total_distance += distance
+        kick_distances.append(distance)
+        
+    #print(kick_distances)
+    if kicks_taken > 0:
+        longest_kick = kick_distances [0]
+        shortest_kick = kick_distances [0]
+        
+        for i in range(len(kick_distances)):
+            if kick_distances[i] > longest_kick:
+                longest_kick = kick_distances[i]
+                
+            if kick_distances[i] < shortest_kick:
+                shortest_kick = kick_distances[i]
+                
+        average_distance = total_distance / kicks_taken
+    
+        print(f"Average {kick_type} distance is {average_distance:.1f} yards")
+        print(f"{keeper_name}'s longest {kick_type} is {longest_kick:.1f} yards")
+        print(f"{keeper_name}'s shortest {kick_type} is {shortest_kick:.1f} yards")
+        
+    else:
+        print(f"Average {kick_type} distance is N/A")
+        
 print("Welcome to GK stat tracker")
 
 
@@ -57,17 +89,7 @@ else:
 goals_allowed = shots_on_target - saves
 print(f"Goals Allowed: {goals_allowed}")
 
-#let's add Goal kicks to the stats
-goalkicks_taken = get_nonnegative_int(f"How many Goal Kicks did {keeper_name} take?\n")
-total_distance = 0
-
-for kick_number in range(1, goalkicks_taken + 1):
-    distance = get_nonnegative_float(f"How far did goal kick # {kick_number} go in yards?\n ")
-    total_distance += distance
-print(f"goal kicks taken:{goalkicks_taken}")
-if goalkicks_taken > 0:
-    average_distance = total_distance / goalkicks_taken
-    print(f"average goal kick taken is: {average_distance:.1f}yards")
-else:
-    print("Average Goal kick distance N/A")
-
+#let's add Goal kicks and punts to the stats
+calculate_distance("Goal Kick")
+calculate_distance("Punt")
+    

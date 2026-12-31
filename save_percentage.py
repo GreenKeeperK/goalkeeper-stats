@@ -1,7 +1,7 @@
 ''' This program will keep track of Goal Keeper stats for scouts and coaches'''
 
 #define resusable functions
-
+# these two make sure we can not have negative numbers
 def get_nonnegative_int(prompt):
     while True:
         try:
@@ -23,7 +23,8 @@ def get_nonnegative_float(prompt):
                 return number
         except ValueError:
             print("Please enter a valid whole number.")
-            
+
+# This is the formula we are using to calculate all kick distances            
 def calculate_distance(kick_type):
     kicks_taken = get_nonnegative_int(f"How many {kick_type}s did {keeper_name} take?\n")
     total_distance = 0
@@ -55,7 +56,46 @@ def calculate_distance(kick_type):
         
     else:
         print(f"Average {kick_type} distance is N/A")
+    return kicks_taken
+
+# This is defining how we track all distrobutions and whether they are succesful or not
+
+def distro_track(distro_type,distro_attempted):
+    distro_successful = 0
+    
+    for distro_number in range(1, distro_attempted + 1):
+        prompt = f"Did {distro_type} #{distro_number} result in a positive outcome? (Y/N)\n"
+        outcome = input(prompt)
+            
+        while outcome != "Y" and outcome != "y" and outcome != "N" and outcome != "n":
+            print(" Answer must be Y or N")
+            outcome = input(prompt)
         
+        if outcome == "Y" or outcome == "y":
+            distro_successful += 1
+            
+    distro_unsuccessful = distro_attempted - distro_successful
+    print("=" * 36)
+    print(f"       {distro_type} Statistics")
+    print("=" * 36)
+    print(f"Goalkeeper:          {keeper_name}")
+    print(f"Total Attempts:      {distro_attempted}")
+    print(f"Positive Outcomes:   {distro_successful}")
+    print(f"Negative Outcomes:   {distro_unsuccessful}")
+
+    if distro_attempted > 0:
+        distro_percentage = (distro_successful / distro_attempted) * 100
+        print(f"Success Percentage:  {distro_percentage:.1f}%")
+    else:
+        print("Success Percentage:  N/A")
+
+    print("=" * 36)
+    
+    
+    
+
+
+
 print("Welcome to GK stat tracker")
 
 
@@ -90,6 +130,17 @@ goals_allowed = shots_on_target - saves
 print(f"Goals Allowed: {goals_allowed}")
 
 #let's add Goal kicks and punts to the stats
-calculate_distance("Goal Kick")
-calculate_distance("Punt")
-    
+goal_kicks = calculate_distance("Goal Kick")
+punts = calculate_distance("Punt")
+short_passes = get_nonnegative_int(f"How many short passes under 15yds did {keeper_name} make?\n")
+long_passes = get_nonnegative_int(f"How many long passes over 15yds did {keeper_name} make?\n")
+throws = get_nonnegative_int(f"How many Throws did {keeper_name} attempt?\n")
+bowls = get_nonnegative_int(f"How many Bowls did {keeper_name} attempt?\n")
+
+# Now let's track distrobution
+distro_track("Short Pass under 15yds", short_passes)
+distro_track("Long pass over 15yds", long_passes)
+distro_track("Throw", throws)
+distro_track("Punt", punts)
+distro_track("Goal Kick", goal_kicks)
+distro_track("Bowl", bowls)

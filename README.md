@@ -1,32 +1,113 @@
 # Goalkeeper Stat Tracker
 
-I built this Python program because I’m a goalkeeper coach and wanted to
-use what I’m learning in Python to solve a problem I see in soccer.
-This first version calculates a goalkeeper’s save percentage for a match.
+## Project Overview
 
-## How it works
+As a collegiate goalkeeper coach and cybersecurity student, I wanted to build a Python application that solves a real-world problem I encounter in coaching.
 
-The program asks for the goalkeeper’s name, how many shots on target they
-faced, and how many saves they made. It divides saves by shots on target
-and displays the percentage to one decimal place.
+Traditional goalkeeper statistics tell me how many saves a goalkeeper makes, but they don't always tell me how effective that goalkeeper is at maintaining possession and contributing to the team's attack.
 
-If the goalkeeper faced zero shots on target, the program displays `N/A`.
+This project combines my coaching experience with the programming skills I am developing while pursuing my bachelor's degree in cybersecurity at Indiana Tech.
 
-## How to run it
+## Current Features
 
-With Python 3 installed, open a terminal in the project folder and run:
+### Match Information
+- Goalkeeper name
+- Match date
+- Opponent
+- Minutes played
 
-```bash
-python3 save_percentage.py
-```
+### Shot-Stopping Statistics
+- Shots on target
+- Saves
+- Goals allowed
+- Save percentage
 
-## Example
+### Goal Kick and Punt Analysis
+- Total attempts
+- Individual kick distances
+- Average distance
+- Longest distance
+- Shortest distance
 
-A goalkeeper who makes 5 saves on 6 shots on target finishes with an
-**83.3% save percentage**.
+### Distribution Analysis
+- Short passes
+- Long passes
+- Throws
+- Bowling
+- Punts
+- Goal kicks
+- Positive and negative outcomes
+- Distribution success percentages
 
-## What I practiced
+## Measuring Distribution Success
 
-- Using `input()` to collect information and `int()` to convert it to numbers
-- Using `if` and `else` to handle a match with zero shots on target
-- Using an f-string to format the percentage to one decimal place
+As a goalkeeper coach, I believe successful distribution goes beyond simply getting the ball to a teammate.
+
+This application allows coaches to evaluate whether distribution results in a positive outcome, including:
+
+- A teammate completing an additional pass
+- A teammate scoring a goal
+- Winning a throw-in
+- Winning a corner kick
+
+## Programming Concepts Demonstrated
+
+- Python 3
+- Variables and data types
+- Conditional statements
+- For and while loops
+- Nested loops
+- Reusable functions
+- Function parameters and return values
+- Lists and indexing
+- Input validation
+- Exception handling
+- Mathematical calculations
+- Formatted output
+
+## Version Control
+
+This project uses GitHub to practice software development workflows, including:
+
+- Feature branches
+- Commits
+- Pull requests
+- Code reviews
+- Branch merging
+
+## How to Run
+
+1. Install Python 3.
+2. Download or clone this repository.
+3. Open the Python source file.
+4. Run the program.
+5. Follow the on-screen prompts.
+
+No additional Python packages are required.
+
+## Future Development
+
+- Overall distribution statistics
+- Crosses claimed and punched
+- Multiple goalkeeper profiles
+- Match history
+- Season statistics
+- SQLite database integration
+- Web-based user interface
+- Linux server deployment
+- Goalkeeper evaluation integration
+
+## Project Purpose
+
+This is an ongoing personal development project. As I progress through my cybersecurity degree, I plan to incorporate newly learned programming, database, networking and security concepts into the application.
+
+My goal is to develop a practical coaching tool while demonstrating my ability to identify problems, develop solutions, troubleshoot errors and continuously improve existing code.
+
+## Author
+
+Brad Osborne
+
+- Collegiate Goalkeeper Coach
+- U.S. Army Veteran
+- Cybersecurity Student at Indiana Tech
+- GitHub: [GreenKeeperK](https://github.com/GreenKeeperK)

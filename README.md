@@ -84,7 +84,59 @@ This project uses GitHub to practice software development workflows, including:
 5. Follow the on-screen prompts.
 
 No additional Python packages are required.
+## Example Match Statistics
 
+| Statistic | Calculation | Result |
+|---|---|---|
+| Shots on Target | 10 | 10 |
+| Saves | 8 | 8 |
+| Save Percentage | 8 / 10 × 100 | 80.0% |
+| Goals Allowed | 10 - 8 | 2 |
+| Average Goal Kick | (35 + 40 + 45) / 3 | 40.0 yards |
+| Distribution Success | 7 / 10 × 100 | 70.0% |
+
+## Input Validation and Testing
+
+| Test Case | Expected Result |
+|---|---|
+| Negative numerical input | Request valid input |
+| Non-numeric input | Handle ValueError |
+| Saves exceeding shots | Request valid input |
+| Zero shots on target | Display N/A |
+| Zero distribution attempts | Display N/A |
+| Invalid Y/N response | Repeat question |
+| Decimal kick distances | Accept valid input |
+
+## Program Flowchart
+
+[View Printable Program Flowchart](GK_Tracker_Flowchart.pdf)
+
+## Example Match Statistics
+
+| Statistic | Calculation | Result |
+|---|---|---|
+| Shots on Target | 10 | 10 |
+| Saves | 8 | 8 |
+| Save Percentage | 8 / 10 × 100 | 80.0% |
+| Goals Allowed | 10 - 8 | 2 |
+| Average Goal Kick | (35 + 40 + 45) / 3 | 40.0 yards |
+| Distribution Success | 7 / 10 × 100 | 70.0% |
+
+## Input Validation and Testing
+
+| Test Case | Expected Result |
+|---|---|
+| Negative numerical input | Request valid input |
+| Non-numeric input | Handle ValueError |
+| Saves exceeding shots | Request valid input |
+| Zero shots on target | Display N/A |
+| Zero distribution attempts | Display N/A |
+| Invalid Y/N response | Repeat question |
+| Decimal kick distances | Accept valid input |
+
+## Program Flowchart
+
+[View Printable Program Flowchart](GK_Tracker_Flowchart.pdf)
 ## Future Development
 
 - Overall distribution statistics
